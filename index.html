@@ -91,6 +91,58 @@
     }
     .nav-links a:hover { color: var(--gold-light); }
 
+    /* Compact PocketBook Reader Banner under Menu */
+    .pb-bar {
+      background: linear-gradient(90deg, #f6eedb 0%, #fbf7ec 50%, #f6eedb 100%);
+      border-bottom: 1px solid #dfd3ba;
+    }
+    .pb-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .pb-bar-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+    .pb-bar-badge {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pb-bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--navy);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid var(--navy);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .pb-bar-btn:hover {
+      background: var(--navy-soft);
+      color: var(--gold-light);
+    }
+    .pb-bar-btn:active { transform: scale(0.98); }
+
     /* Hero */
     .hero {
       background: radial-gradient(circle at top center, #183a5e 0%, var(--navy) 55%, var(--navy-deep) 100%);
@@ -499,6 +551,21 @@
       </nav>
     </div>
   </header>
+
+  <!-- PocketBook Reader Quick Bar -->
+  <div class="pb-bar" role="region" aria-label="معرفی کتاب‌خوان پاکت‌بوک">
+    <div class="pb-bar-inner">
+      <div class="pb-bar-text">
+        <span class="pb-bar-badge">پیشنهاد مطالعه</span>
+        <span>
+          برای نمایش کامل فهرست درختی و لینک‌های داخلی هر دو نسخهٔ <strong>PDF</strong> و <strong>EPUB</strong> در موبایل، اپلیکیشن رایگان <strong>PocketBook Reader</strong> را نصب کنید.
+        </span>
+      </div>
+      <a class="pb-bar-btn" href="https://play.google.com/store/apps/details?id=com.obreey.reader" target="_blank" rel="noopener">
+        دانلود از Google Play ↗
+      </a>
+    </div>
+  </div>
 
   <!-- Hero -->
   <section class="hero">
