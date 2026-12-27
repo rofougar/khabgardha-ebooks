@@ -142,6 +142,21 @@
       color: var(--gold-light);
     }
     .pb-bar-btn:active { transform: scale(0.98); }
+    .pb-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pb-bar-btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+    }
+    .pb-bar-btn-outline:hover {
+      background: var(--navy);
+      color: var(--gold-light);
+    }
 
     /* Hero */
     .hero {
@@ -223,6 +238,16 @@
       border-color: rgba(229, 201, 137, 0.5);
     }
     .btn-outline-light:hover { background: rgba(229, 201, 137, 0.12); color: #fff; }
+    .btn-archive {
+      background: var(--gold-pale);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    .btn-archive:hover {
+      background: #efe2c2;
+      border-color: var(--navy);
+      color: var(--navy-deep);
+    }
     .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 8px; }
 
     /* Sections */
@@ -553,17 +578,25 @@
   </header>
 
   <!-- PocketBook Reader Quick Bar -->
-  <div class="pb-bar" role="region" aria-label="معرفی کتاب‌خوان پاکت‌بوک">
+  <div class="pb-bar" role="region" aria-label="معرفی نرم‌افزارهای مطالعه">
     <div class="pb-bar-inner">
       <div class="pb-bar-text">
         <span class="pb-bar-badge">پیشنهاد مطالعه</span>
         <span>
-          برای نمایش کامل فهرست درختی و لینک‌های داخلی هر دو نسخهٔ <strong>PDF</strong> و <strong>EPUB</strong> در موبایل، اپلیکیشن رایگان <strong>PocketBook Reader</strong> را نصب کنید.
+          برای نمایش کامل فهرست درختی و لینک‌های داخلی هر دو نسخهٔ <strong>PDF</strong> و <strong>EPUB</strong>، اپلیکیشن رایگان <strong>PocketBook Reader</strong> (یا <strong>Calibre</strong> در کامپیوتر) را نصب کنید.
         </span>
       </div>
-      <a class="pb-bar-btn" href="https://play.google.com/store/apps/details?id=com.obreey.reader" target="_blank" rel="noopener">
-        دانلود از Google Play ↗
-      </a>
+      <div class="pb-bar-actions">
+        <a class="pb-bar-btn" href="https://play.google.com/store/apps/details?id=com.obreey.reader" target="_blank" rel="noopener">
+          اندروید (Google Play) ↗
+        </a>
+        <a class="pb-bar-btn" href="https://apps.apple.com/app/pocketbook-reader/id805488884" target="_blank" rel="noopener">
+          آیفون و آیپد (App Store) ↗
+        </a>
+        <a class="pb-bar-btn pb-bar-btn-outline" href="https://calibre-ebook.com/download" target="_blank" rel="noopener">
+          ویندوز و مک (Calibre) ↗
+        </a>
+      </div>
     </div>
   </div>
 
@@ -636,6 +669,9 @@
               <a class="btn btn-gold" href="https://github.com/rofougar/khabgardha-ebooks/releases/download/owrad-e-nesyan/Owrad_e_Nesyan.epub" target="_blank" rel="noopener">
                 دانلود EPUB (1.05 MB)
               </a>
+              <a class="btn btn-archive" href="https://archive.org/details/owrad-e-nesyan_20261226" target="_blank" rel="noopener">
+                خوانش آنلاین (Archive.org) ↗
+              </a>
               <a class="btn btn-outline" href="https://t.me/khabgardha_archive" target="_blank" rel="noopener">
                 دریافت از تلگرام
               </a>
@@ -687,6 +723,9 @@
               </a>
               <a class="btn btn-gold" href="https://github.com/rofougar/khabgardha-ebooks/releases/download/vol1/khabgardha_vol1.epub" target="_blank" rel="noopener">
                 دانلود EPUB (1.24 MB)
+              </a>
+              <a class="btn btn-archive" href="https://archive.org/details/khabgardha_vol1" target="_blank" rel="noopener">
+                خوانش آنلاین (Archive.org) ↗
               </a>
               <a class="btn btn-outline" href="https://t.me/khabgardha_archive" target="_blank" rel="noopener">
                 دریافت از تلگرام
@@ -765,6 +804,7 @@
             <li><strong>اندروید و آیفون:</strong> PocketBook Reader یا ReadEra</li>
             <li><strong>آیفون و آیپد:</strong> Apple Books (برای فایل‌های EPUB)</li>
             <li><strong>کامپیوتر (ویندوز و مک):</strong> Adobe Acrobat Reader (PDF) و Calibre (EPUB)</li>
+            <li><strong>مطالعهٔ آنلاین (بدون نصب برنامه):</strong> ورق زدن مستقیم در مرورگر از طریق دکمهٔ <strong>Archive.org</strong> در کارت هر کتاب</li>
           </ul>
         </div>
       </div>
