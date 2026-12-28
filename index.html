@@ -297,7 +297,7 @@
       border-width: 1.5px;
     }
     .book-cover-art {
-      padding: 24px 18px;
+      padding: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -306,6 +306,10 @@
       position: relative;
       color: #f6eedb;
       min-height: 290px;
+      overflow: hidden;
+    }
+    .book-cover-art.fallback-cover {
+      padding: 24px 18px;
     }
     .book-cover-art::after {
       content: "";
@@ -314,6 +318,15 @@
       border: 1px solid rgba(229, 201, 137, 0.45);
       border-radius: 10px;
       pointer-events: none;
+      z-index: 2;
+    }
+    .book-cover-img {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
     }
     .cover-owrad {
       background: linear-gradient(160deg, #0f1b2e 0%, #1c2f4a 52%, #0a1320 100%);
@@ -557,7 +570,7 @@
 
     @media (max-width: 780px) {
       .book-card { grid-template-columns: 1fr; }
-      .book-cover-art { min-height: 200px; }
+      .book-cover-art, .book-cover-img { min-height: 220px; }
       .upcoming-grid, .two-col, .contact-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -633,13 +646,13 @@
         <!-- NEW: Khabgardha Vol 2 -->
         <article class="book-card featured">
           <div class="book-cover-art cover-vol2">
-            <div class="cover-series">کتاب‌های الکترونیک خوابگردها</div>
-            <div>
-              <div class="cover-title">خوابگردها</div>
-              <div class="cover-sub">جلد دوم · مجموعه اشعار کلاسیک و سپید</div>
-              <div class="cover-author">۲۴۰ شعر از ۵ شاعر</div>
-            </div>
-            <div class="cover-foot">کتاب دوم · ۱۴۰۵ / 2026</div>
+            <img
+              class="book-cover-img"
+              src="https://archive.org/services/img/khabgardha_vol2"
+              alt="روی جلد خوابگردها — جلد دوم"
+              loading="lazy"
+              onerror="renderCoverFallback(this, 'کتاب‌های الکترونیک خوابگردها', 'خوابگردها', 'جلد دوم · مجموعه اشعار کلاسیک و سپید', '۲۴۰ شعر از ۵ شاعر', 'کتاب دوم · ۱۴۰۵ / 2026')"
+            />
           </div>
           <div class="book-body">
             <div>
@@ -692,13 +705,13 @@
         <!-- Owrad-e Nesyan -->
         <article class="book-card">
           <div class="book-cover-art cover-owrad">
-            <div class="cover-series">کتاب‌های الکترونیک خوابگردها</div>
-            <div>
-              <div class="cover-title">اوراد نسیان</div>
-              <div class="cover-sub">مجموعه اشعار سپید · ۲۵۱ شعر</div>
-              <div class="cover-author">مهدی رفوگر</div>
-            </div>
-            <div class="cover-foot">CC BY-NC-ND 4.0 · ۱۴۰۵ / 2026</div>
+            <img
+              class="book-cover-img"
+              src="https://archive.org/services/img/owrad-e-nesyan_20261226"
+              alt="روی جلد اوراد نسیان"
+              loading="lazy"
+              onerror="renderCoverFallback(this, 'کتاب‌های الکترونیک خوابگردها', 'اوراد نسیان', 'مجموعه اشعار سپید · ۲۵۱ شعر', 'مهدی رفوگر', 'CC BY-NC-ND 4.0 · ۱۴۰۵ / 2026')"
+            />
           </div>
           <div class="book-body">
             <div>
@@ -744,13 +757,13 @@
         <!-- Published: Khabgardha Vol 1 -->
         <article class="book-card">
           <div class="book-cover-art cover-vol1">
-            <div class="cover-series">کتاب‌های الکترونیک خوابگردها</div>
-            <div>
-              <div class="cover-title">خوابگردها</div>
-              <div class="cover-sub">جلد اول · مجموعه اشعار سپید</div>
-              <div class="cover-author">۱۹۲ شعر از ۳ شاعر</div>
-            </div>
-            <div class="cover-foot">کتاب اول · ۱۴۰۵ / 2026</div>
+            <img
+              class="book-cover-img"
+              src="https://archive.org/services/img/khabgardha_vol1"
+              alt="روی جلد خوابگردها — جلد اول"
+              loading="lazy"
+              onerror="renderCoverFallback(this, 'کتاب‌های الکترونیک خوابگردها', 'خوابگردها', 'جلد اول · مجموعه اشعار سپید', '۱۹۲ شعر از ۳ شاعر', 'کتاب اول · ۱۴۰۵ / 2026')"
+            />
           </div>
           <div class="book-body">
             <div>
@@ -955,6 +968,19 @@
   <div id="copyToast" class="copy-toast">کپی شد!</div>
 
   <script>
+    function renderCoverFallback(img, series, title, sub, author, foot) {
+      var box = img && img.parentElement;
+      if (!box) return;
+      box.classList.add('fallback-cover');
+      box.innerHTML =
+        '<div class="cover-series">' + series + '</div>' +
+        '<div>' +
+          '<div class="cover-title">' + title + '</div>' +
+          '<div class="cover-sub">' + sub + '</div>' +
+          '<div class="cover-author">' + author + '</div>' +
+        '</div>' +
+        '<div class="cover-foot">' + foot + '</div>';
+    }
     function copyText(val) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(val).then(showToast).catch(function() { fallbackCopy(val); });
