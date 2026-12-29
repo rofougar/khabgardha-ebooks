@@ -290,42 +290,45 @@
       box-shadow: var(--shadow);
       overflow: hidden;
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 210px 1fr;
     }
     .book-card.featured {
       border-color: var(--gold);
       border-width: 1.5px;
     }
     .book-cover-art {
-      padding: 0;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       text-align: center;
       position: relative;
       color: #f6eedb;
-      min-height: 290px;
+      min-height: 260px;
       overflow: hidden;
     }
     .book-cover-art.fallback-cover {
       padding: 24px 18px;
+      justify-content: space-between;
     }
     .book-cover-art::after {
       content: "";
       position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(229, 201, 137, 0.45);
+      inset: 8px;
+      border: 1px solid rgba(229, 201, 137, 0.38);
       border-radius: 10px;
       pointer-events: none;
       z-index: 2;
     }
     .book-cover-img {
       width: 100%;
-      height: 100%;
-      min-height: 290px;
-      object-fit: cover;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
       display: block;
+      border-radius: 7px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
       z-index: 1;
     }
     .cover-owrad {
@@ -568,10 +571,75 @@
       margin-top: 10px;
     }
 
+    @media (max-width: 820px) {
+      .book-card { grid-template-columns: 165px 1fr; }
+      .book-cover-art { padding: 12px; min-height: 220px; }
+      .book-cover-img { max-height: 240px; }
+      .book-body { padding: 18px 20px; gap: 10px; }
+      .book-body h3 { font-size: 1.15rem; }
+      .book-desc { font-size: 0.88rem; margin-bottom: 8px; }
+    }
+
     @media (max-width: 780px) {
-      .book-card { grid-template-columns: 1fr; }
-      .book-cover-art, .book-cover-img { min-height: 220px; }
       .upcoming-grid, .two-col, .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .books-stack { gap: 16px; }
+      .book-card {
+        display: block;
+        padding: 14px;
+      }
+      .book-cover-art {
+        float: right;
+        width: 112px;
+        min-height: 0;
+        padding: 6px;
+        margin: 0 0 10px 14px;
+        border-radius: 10px;
+      }
+      .book-cover-art::after {
+        inset: 4px;
+        border-radius: 7px;
+      }
+      .book-cover-art.fallback-cover {
+        padding: 10px 8px;
+        min-height: 160px;
+      }
+      .book-cover-art.fallback-cover .cover-series,
+      .book-cover-art.fallback-cover .cover-foot { font-size: 0.6rem; }
+      .book-cover-art.fallback-cover .cover-title { font-size: 0.95rem; margin: 4px 0 2px; }
+      .book-cover-art.fallback-cover .cover-sub,
+      .book-cover-art.fallback-cover .cover-author { font-size: 0.68rem; }
+      .book-cover-img {
+        width: 100%;
+        height: auto;
+        max-height: 168px;
+        border-radius: 6px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      }
+      .book-body {
+        display: block;
+        padding: 0;
+      }
+      .book-top-meta { gap: 6px; margin-bottom: 6px; }
+      .tag { font-size: 0.72rem; padding: 2px 9px; }
+      .book-body h3 { font-size: 1.05rem; line-height: 1.45; margin-bottom: 6px; }
+      .book-desc { font-size: 0.85rem; line-height: 1.7; margin-bottom: 8px; }
+      .meta-list { font-size: 0.8rem; gap: 4px 12px; margin-bottom: 8px; }
+      .poets-pills { gap: 6px; margin: 6px 0; }
+      .poet-pill { font-size: 0.76rem; padding: 3px 9px; }
+      .dl-row {
+        clear: both;
+        padding-top: 12px;
+        margin-top: 10px;
+        gap: 8px;
+      }
+      .dl-row .btn {
+        padding: 7px 11px;
+        font-size: 0.8rem;
+        flex: 1 1 auto;
+      }
     }
   </style>
 </head>
