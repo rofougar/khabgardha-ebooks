@@ -144,7 +144,7 @@
       letter-spacing: 0.03em;
     }
     .hero-director {
-      margin: 10px 0 0;
+      margin: 10px 0 22px;
       font-size: 0.98rem;
       color: #f7f2e7;
     }
@@ -152,27 +152,25 @@
       color: var(--gold-light);
       font-weight: 700;
     }
-    .hero-logo-wrap {
-      margin: 22px auto 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .hero-logo {
-      max-width: 190px;
-      max-height: 135px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      border-radius: 14px;
-      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
-    }
     .hero-actions {
       display: flex;
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
+    }
+    .books-logo-wrap {
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .books-logo {
+      width: 120px;
+      max-width: 130px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(12, 35, 60, 0.12));
     }
 
     /* Standalone Reader Software Recommendation Section under Hero */
@@ -722,14 +720,6 @@
         </div>
         <div class="hero-director">مدیر مجموعه: <strong>مهدی رفوگر</strong></div>
       </div>
-      <div class="hero-logo-wrap">
-        <img
-          class="hero-logo"
-          src="images/logo.png"
-          alt="لوگوی آرشیو کتاب‌های خوابگردها"
-          onerror="handleLogoFallback(this)"
-        />
-      </div>
       <div class="hero-actions">
         <a href="#books" class="btn btn-gold">مشاهده و دانلود کتاب‌ها</a>
         <a href="https://t.me/khabgardha_archive" target="_blank" rel="noopener" class="btn btn-outline-light">کانال تلگرام آرشیو</a>
@@ -764,8 +754,16 @@
 
   <!-- Books Section -->
   <main>
-    <section id="books" class="section">
+    <section id="books" class="section" style="padding-top:32px;">
       <div class="section-head">
+        <div class="books-logo-wrap">
+          <img
+            class="books-logo"
+            src="images/logo-kh.png"
+            alt="لوگوی خوابگردها"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
         <h2>کتاب‌های منتشرشده</h2>
         <div class="orn">─── ❖ ───</div>
         <p>تمامی آثار با لینک مستقیم، رایگان و بدون نیاز به ثبت‌نام در دسترس علاقه‌مندان است.</p>
@@ -1100,15 +1098,13 @@
   <script>
     function handleLogoFallback(img) {
       var candidates = [
+        'images/logo-kh.jpg',
+        'images/logo-kh.webp',
+        'images/logo.png',
         'images/logo.jpg',
-        'images/logo.jpeg',
-        'images/logo.webp',
-        'images/logo.svg',
-        'image/logo.png',
-        'image/logo.jpg',
-        'image/logo.jpeg',
-        'image/logo.webp',
-        'image/logo.svg'
+        'logo-kh.png',
+        'image/logo-kh.png',
+        'image/logo.png'
       ];
       var idx = parseInt(img.dataset.logoIdx || '0', 10);
       if (idx < candidates.length) {
