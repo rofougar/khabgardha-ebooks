@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کتاب‌های الکترونیک خوابگردها | آرشیو رسمی و رایگان شعر</title>
-  <meta name="description" content="آرشیو رسمی و رایگان کتاب‌های الکترونیک خوابگردها با دبیری مهدی رفوگر — دانلود مستقیم نسخه‌های PDF و EPUB مجموعه‌های شعر سپید و کلاسیک." />
+  <title>آرشیو کتاب‌های خوابگردها | انتشار رایگان شعر</title>
+  <meta name="description" content="آرشیو کتاب‌های خوابگردها — مجموعه‌ای برای گردآوری و انتشار رایگان آثار شاعران در دو قالب استاندارد الکترونیک EPUB و PDF با مدیریت مهدی رفوگر." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -91,15 +91,104 @@
     }
     .nav-links a:hover { color: var(--gold-light); }
 
-    /* Compact PocketBook Reader Banner under Menu */
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top center, #183a5e 0%, var(--navy) 55%, var(--navy-deep) 100%);
+      color: #f7f2e7;
+      padding: 46px 20px 52px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .hero-intro {
+      margin: 0 auto;
+      max-width: 660px;
+      color: #e6dfd0;
+      font-size: 1.02rem;
+      line-height: 2;
+    }
+    .hero-intro p {
+      margin: 0 0 6px;
+      max-width: none;
+      color: inherit;
+      font-size: inherit;
+    }
+    .hero-standard {
+      margin: 12px auto 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+      color: #dcd4c4;
+    }
+    .hero-license {
+      display: inline-block;
+      padding: 3px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 201, 137, 0.45);
+      background: rgba(201, 164, 92, 0.14);
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .hero-director {
+      margin: 10px 0 0;
+      font-size: 0.98rem;
+      color: #f7f2e7;
+    }
+    .hero-director strong {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .hero-logo-wrap {
+      margin: 22px auto 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-logo {
+      max-width: 190px;
+      max-height: 135px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Standalone Reader Software Recommendation Section under Hero */
+    .pb-section {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
     .pb-bar {
       background: linear-gradient(90deg, #f6eedb 0%, #fbf7ec 50%, #f6eedb 100%);
-      border-bottom: 1px solid #dfd3ba;
+      border: 1px solid #dfd3ba;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(12, 35, 60, 0.05);
     }
     .pb-bar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 20px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -110,16 +199,17 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       color: var(--navy);
-      line-height: 1.7;
+      line-height: 1.75;
+      flex: 1 1 360px;
     }
     .pb-bar-badge {
       background: var(--navy);
       color: var(--gold-light);
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 2px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -156,48 +246,6 @@
     .pb-bar-btn-outline:hover {
       background: var(--navy);
       color: var(--gold-light);
-    }
-
-    /* Hero */
-    .hero {
-      background: radial-gradient(circle at top center, #183a5e 0%, var(--navy) 55%, var(--navy-deep) 100%);
-      color: #f7f2e7;
-      padding: 54px 20px 60px;
-      text-align: center;
-      border-bottom: 3px solid var(--gold);
-    }
-    .hero-inner {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    .hero-badge {
-      display: inline-block;
-      padding: 5px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(229, 201, 137, 0.45);
-      background: rgba(201, 164, 92, 0.12);
-      color: var(--gold-light);
-      font-size: 0.85rem;
-      margin-bottom: 16px;
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.8rem, 4vw, 2.65rem);
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.01em;
-    }
-    .hero p {
-      margin: 0 auto 24px;
-      max-width: 650px;
-      color: #dcd4c4;
-      font-size: 1rem;
-    }
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
     /* Buttons */
@@ -650,7 +698,7 @@
     <div class="topbar-inner">
       <a href="#" class="brand">
         <span class="brand-icon">❖</span>
-        <span>کتاب‌های الکترونیک خوابگردها</span>
+        <span>آرشیو کتاب‌های خوابگردها</span>
       </a>
       <nav class="nav-links">
         <a href="#books">کتاب‌ها</a>
@@ -661,41 +709,55 @@
     </div>
   </header>
 
-  <!-- PocketBook Reader Quick Bar -->
-  <div class="pb-bar" role="region" aria-label="معرفی نرم‌افزارهای مطالعه">
-    <div class="pb-bar-inner">
-      <div class="pb-bar-text">
-        <span class="pb-bar-badge">پیشنهاد مطالعه</span>
-        <span>
-          برای نمایش کامل فهرست درختی و لینک‌های داخلی هر دو نسخهٔ <strong>PDF</strong> و <strong>EPUB</strong>، اپلیکیشن رایگان <strong>PocketBook Reader</strong> (یا <strong>Calibre</strong> در کامپیوتر) را نصب کنید.
-        </span>
-      </div>
-      <div class="pb-bar-actions">
-        <a class="pb-bar-btn" href="https://play.google.com/store/apps/details?id=com.obreey.reader" target="_blank" rel="noopener">
-          اندروید (Google Play) ↗
-        </a>
-        <a class="pb-bar-btn" href="https://apps.apple.com/app/pocketbook-reader/id805488884" target="_blank" rel="noopener">
-          آیفون و آیپد (App Store) ↗
-        </a>
-        <a class="pb-bar-btn pb-bar-btn-outline" href="https://calibre-ebook.com/download" target="_blank" rel="noopener">
-          ویندوز و مک (Calibre) ↗
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- Hero -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">انتشار آزاد و رایگان آثار ادبی و شعر سپید · CC BY-NC-ND 4.0</div>
-      <h1>آرشیو کتاب‌های الکترونیک خوابگردها</h1>
-      <p>
-        مجموعه‌ای مستقل برای گردآوری، صفحه‌آرایی و انتشار رایگان آثار شاعران گروه ادبی «خوابگردها»
-        در دو قالب استاندارد <strong>PDF</strong> و <strong>EPUB 3.0</strong>، با دبیری <strong>مهدی رفوگر</strong>.
-      </p>
+      <h1>آرشیو کتاب‌های خوابگردها</h1>
+      <div class="hero-intro">
+        <p>مجموعه‌ای برای گردآوری و انتشار رایگان آثار شاعران</p>
+        <p>در دو قالب استاندارد الکترونیک <strong class="ltr">epub</strong> و <strong class="ltr">pdf</strong></p>
+        <div class="hero-standard">
+          <span>بر اساس استاندارد نشر:</span>
+          <span class="hero-license ltr">CC BY-NC-ND 4.0</span>
+        </div>
+        <div class="hero-director">مدیر مجموعه: <strong>مهدی رفوگر</strong></div>
+      </div>
+      <div class="hero-logo-wrap">
+        <img
+          class="hero-logo"
+          src="images/logo.png"
+          alt="لوگوی آرشیو کتاب‌های خوابگردها"
+          onerror="handleLogoFallback(this)"
+        />
+      </div>
       <div class="hero-actions">
         <a href="#books" class="btn btn-gold">مشاهده و دانلود کتاب‌ها</a>
         <a href="https://t.me/khabgardha_archive" target="_blank" rel="noopener" class="btn btn-outline-light">کانال تلگرام آرشیو</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standalone PocketBook Reader Section under Intro -->
+  <section class="pb-section" aria-label="معرفی نرم‌افزارهای مطالعه">
+    <div class="pb-bar">
+      <div class="pb-bar-inner">
+        <div class="pb-bar-text">
+          <span class="pb-bar-badge">پیشنهاد مطالعه</span>
+          <span>
+            برای نمایش کامل فهرست درختی و لینک‌های داخلی هر دو نسخهٔ <strong>PDF</strong> و <strong>EPUB</strong>، اپلیکیشن رایگان <strong>PocketBook Reader</strong> (یا <strong>Calibre</strong> در کامپیوتر) را نصب کنید.
+          </span>
+        </div>
+        <div class="pb-bar-actions">
+          <a class="pb-bar-btn" href="https://play.google.com/store/apps/details?id=com.obreey.reader" target="_blank" rel="noopener">
+            اندروید (Google Play) ↗
+          </a>
+          <a class="pb-bar-btn" href="https://apps.apple.com/app/pocketbook-reader/id805488884" target="_blank" rel="noopener">
+            آیفون و آیپد (App Store) ↗
+          </a>
+          <a class="pb-bar-btn pb-bar-btn-outline" href="https://calibre-ebook.com/download" target="_blank" rel="noopener">
+            ویندوز و مک (Calibre) ↗
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -1036,6 +1098,27 @@
   <div id="copyToast" class="copy-toast">کپی شد!</div>
 
   <script>
+    function handleLogoFallback(img) {
+      var candidates = [
+        'images/logo.jpg',
+        'images/logo.jpeg',
+        'images/logo.webp',
+        'images/logo.svg',
+        'image/logo.png',
+        'image/logo.jpg',
+        'image/logo.jpeg',
+        'image/logo.webp',
+        'image/logo.svg'
+      ];
+      var idx = parseInt(img.dataset.logoIdx || '0', 10);
+      if (idx < candidates.length) {
+        img.dataset.logoIdx = String(idx + 1);
+        img.src = candidates[idx];
+      } else {
+        var wrap = img.parentElement;
+        if (wrap) wrap.style.display = 'none';
+      }
+    }
     function renderCoverFallback(img, series, title, sub, author, foot) {
       var box = img && img.parentElement;
       if (!box) return;
