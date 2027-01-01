@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rofougar.github.io/khabgardha-ebooks/sitemap.xml
