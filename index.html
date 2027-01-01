@@ -482,6 +482,7 @@
       max-width: 1120px;
       margin: 0 auto;
       padding: 44px 20px;
+      scroll-margin-top: calc(var(--topbar-h, 110px) + 18px);
     }
     .section-head {
       text-align: center;
@@ -518,7 +519,7 @@
       overflow: hidden;
       display: grid;
       grid-template-columns: 210px 1fr;
-      scroll-margin-top: 130px;
+      scroll-margin-top: calc(var(--topbar-h, 110px) + 18px);
       transition: box-shadow 0.3s ease, border-color 0.3s ease;
     }
     .book-card.featured {
@@ -795,6 +796,11 @@
     }
 
     @media (max-width: 540px) {
+      .topbar-inner { padding: 8px 14px; gap: 8px; }
+      .brand { font-size: 0.94rem; }
+      .brand-icon { width: 28px; height: 28px; font-size: 0.88rem; }
+      .nav-links { gap: 4px 8px; }
+      .nav-links a { font-size: 0.82rem; padding: 3px 6px; }
       .portal-actions .btn { width: 100%; }
       .books-stack { gap: 16px; }
       .book-card {
@@ -1192,7 +1198,9 @@
         var targetPage = link.getAttribute('data-book-page');
         var targetId = link.getAttribute('data-book-id');
         if (targetPage === CURRENT_PAGE && targetId) {
+          e.preventDefault();
           box.classList.remove('open');
+          scrollToElementById(targetId, true);
           highlightBookCard(targetId);
         }
       });
@@ -1204,8 +1212,66 @@
       });
 
       if (window.location.hash && window.location.hash.length > 1) {
-        highlightBookCard(window.location.hash.substring(1));
+        var initId = window.location.hash.substring(1);
+        highlightBookCard(initId);
+        scheduleHashScroll(initId);
       }
+    }
+
+    function syncTopbarHeight() {
+      var tb = document.querySelector('.topbar');
+      if (tb) {
+        document.documentElement.style.setProperty('--topbar-h', tb.offsetHeight + 'px');
+      }
+    }
+
+    function scrollToElementById(targetId, smooth) {
+      if (!targetId) return false;
+      var el = document.getElementById(targetId);
+      if (!el) return false;
+      syncTopbarHeight();
+      var tb = document.querySelector('.topbar');
+      var offset = (tb ? tb.offsetHeight : 90) + 16;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      if (y < 0) y = 0;
+      try {
+        window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+      } catch (e) {
+        window.scrollTo(0, y);
+      }
+      return true;
+    }
+
+    function scheduleHashScroll(targetId) {
+      if (!targetId) return;
+      setTimeout(function() { scrollToElementById(targetId, false); }, 60);
+      window.addEventListener('load', function() {
+        setTimeout(function() { scrollToElementById(targetId, false); }, 80);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+          setTimeout(function() { scrollToElementById(targetId, false); }, 40);
+        });
+      }
+    }
+
+    function initSmoothAnchors() {
+      syncTopbarHeight();
+      window.addEventListener('resize', syncTopbarHeight);
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        var targetId = href.substring(1);
+        if (scrollToElementById(targetId, true)) {
+          e.preventDefault();
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#' + targetId);
+          }
+          highlightBookCard(targetId);
+        }
+      });
     }
 
     function highlightBookCard(cardId) {
@@ -1279,6 +1345,7 @@
       setTimeout(function() { el.classList.remove('show'); }, 1800);
     }
 
+    initSmoothAnchors();
     initSiteSearch();
   </script>
 </body>
