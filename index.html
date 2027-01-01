@@ -354,6 +354,141 @@
       box-shadow: 0 6px 18px rgba(12, 35, 60, 0.08);
     }
 
+    /* Latest Books Linear News Section (Auto-Synced from independent.html & shared.html) */
+    .news-section {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+    }
+    .news-card {
+      background: var(--paper);
+      border: 1px solid #dfd3ba;
+      border-right: 4px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(12, 35, 60, 0.06);
+      overflow: hidden;
+    }
+    .news-head {
+      background: linear-gradient(90deg, #faf5e8 0%, #f4ebd4 100%);
+      padding: 10px 18px;
+      border-bottom: 1px solid #e6dcc6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .news-head-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .news-badge {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .news-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      display: inline-block;
+    }
+    .news-head-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .news-head-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .news-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .news-item {
+      border-bottom: 1px dashed var(--border);
+    }
+    .news-item:last-child {
+      border-bottom: none;
+    }
+    .news-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      color: var(--ink);
+      transition: background 0.18s ease, padding-right 0.18s ease;
+    }
+    .news-link:hover {
+      background: #fcf8ee;
+      color: var(--navy);
+      padding-right: 22px;
+    }
+    .news-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      min-width: 0;
+      flex: 1;
+    }
+    .news-cat {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .news-cat-shared {
+      background: #e8f0f8;
+      color: var(--navy);
+      border: 1px solid #c2d4e8;
+    }
+    .news-cat-independent {
+      background: #f6eedb;
+      color: #6b4e16;
+      border: 1px solid #dec998;
+    }
+    .news-book-title {
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .news-sep {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .news-authors {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .news-arrow {
+      color: var(--gold);
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .news-link:hover .news-arrow {
+      transform: translateX(-3px);
+      color: var(--navy);
+    }
+
     /* Standalone Reader Software Recommendation Section under Hero */
     .pb-section {
       max-width: 1120px;
@@ -801,6 +936,11 @@
       .brand-icon { width: 28px; height: 28px; font-size: 0.88rem; }
       .nav-links { gap: 4px 8px; }
       .nav-links a { font-size: 0.82rem; padding: 3px 6px; }
+      .news-head { padding: 9px 14px; }
+      .news-link { padding: 10px 14px; gap: 8px; }
+      .news-link:hover { padding-right: 16px; }
+      .news-line { font-size: 0.85rem; }
+      .news-authors { font-size: 0.8rem; }
       .portal-actions .btn { width: 100%; }
       .books-stack { gap: 16px; }
       .book-card {
@@ -859,6 +999,46 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "تازه‌ترین کتاب‌های منتشرشده در آرشیو خوابگردها",
+    "itemListOrder": "https://schema.org/ItemListOrderDescending",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Book",
+          "name": "خوابگردها — جلد دوم (مجموعه اشعار کلاسیک و سپید)",
+          "author": ["طاووس سهرابی‌نژاد (یلدا)", "آزیتا عبدالله‌پور", "فاطمه محمدحسن (بدری)", "پروین رضایی", "مهدی رفوگر"],
+          "url": "https://rofougar.github.io/khabgardha-ebooks/shared.html#book-vol2"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Book",
+          "name": "اوراد نسیان — مجموعه اشعار سپید",
+          "author": "مهدی رفوگر",
+          "url": "https://rofougar.github.io/khabgardha-ebooks/independent.html#book-owrad"
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Book",
+          "name": "خوابگردها — جلد اول (مجموعه اشعار سپید)",
+          "author": ["مژگان مهر", "محمد جلیلوند", "مهدی رفوگر"],
+          "url": "https://rofougar.github.io/khabgardha-ebooks/shared.html#book-vol1"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -915,6 +1095,54 @@
           <div>مدیر: <strong>مهدی رفوگر</strong></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Latest Published Books News Strip (Auto-Updated from independent.html & shared.html) -->
+  <section class="news-section" aria-label="تازه‌ترین کتاب‌های منتشرشده">
+    <div class="news-card">
+      <div class="news-head">
+        <div class="news-head-right">
+          <span class="news-badge"><span class="news-dot" aria-hidden="true"></span>تازه‌ترین کتاب‌ها</span>
+          <h2 class="news-head-title">چهار اثر آخر منتشرشده در آرشیو خوابگردها</h2>
+        </div>
+        <span class="news-head-note">به‌روزرسانی خودکار از بخش‌های مستقل و مشترک</span>
+      </div>
+      <ul id="latestBooksList" class="news-list">
+        <li class="news-item">
+          <a class="news-link" href="shared.html#book-vol2">
+            <span class="news-line">
+              <span class="news-cat news-cat-shared">مشترک</span>
+              <span class="news-book-title">خوابگردها — جلد دوم (مجموعه اشعار کلاسیک و سپید)</span>
+              <span class="news-sep">—</span>
+              <span class="news-authors">طاووس سهرابی‌نژاد (یلدا)، آزیتا عبدالله‌پور، فاطمه محمدحسن (بدری)، پروین رضایی، مهدی رفوگر</span>
+            </span>
+            <span class="news-arrow" aria-hidden="true">←</span>
+          </a>
+        </li>
+        <li class="news-item">
+          <a class="news-link" href="independent.html#book-owrad">
+            <span class="news-line">
+              <span class="news-cat news-cat-independent">مستقل</span>
+              <span class="news-book-title">اوراد نسیان — مجموعه اشعار سپید</span>
+              <span class="news-sep">—</span>
+              <span class="news-authors">مهدی رفوگر</span>
+            </span>
+            <span class="news-arrow" aria-hidden="true">←</span>
+          </a>
+        </li>
+        <li class="news-item">
+          <a class="news-link" href="shared.html#book-vol1">
+            <span class="news-line">
+              <span class="news-cat news-cat-shared">مشترک</span>
+              <span class="news-book-title">خوابگردها — جلد اول (مجموعه اشعار سپید)</span>
+              <span class="news-sep">—</span>
+              <span class="news-authors">مژگان مهر، محمد جلیلوند، مهدی رفوگر</span>
+            </span>
+            <span class="news-arrow" aria-hidden="true">←</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -1255,6 +1483,159 @@
       }
     }
 
+    function extractAuthorsFromCard(card) {
+      var explicit = card.getAttribute('data-authors');
+      if (explicit && explicit.trim()) return explicit.trim();
+
+      var pills = card.querySelectorAll('.poet-pill');
+      var names = [];
+      for (var i = 0; i < pills.length; i++) {
+        var raw = (pills[i].textContent || '').trim();
+        if (!raw) continue;
+        if (/وبلاگ|سایت|کانال|آرشیو|تلگرام/.test(raw)) continue;
+        var clean = raw
+          .replace(/\s*\([^)]*\)/g, '')
+          .replace(/\s*\/\s*/g, ' (')
+          .trim();
+        if (clean.indexOf('(') !== -1 && clean.indexOf(')') === -1) clean += ')';
+        if (clean && names.indexOf(clean) === -1) names.push(clean);
+      }
+      if (names.length > 0) return names.join('، ');
+
+      var metas = card.querySelectorAll('.meta-list span');
+      for (var m = 0; m < metas.length; m++) {
+        var mt = (metas[m].textContent || '').trim();
+        if (/^(شاعر|سراینده|نویسنده|مؤلف)/.test(mt)) {
+          return mt.replace(/^[^:：]+[:：]\s*/, '').trim();
+        }
+      }
+      return '';
+    }
+
+    function parseBooksFromHtml(htmlText, pageFile, categoryLabel, catClass) {
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(htmlText, 'text/html');
+      var cards = doc.querySelectorAll('article.book-card');
+      var list = [];
+      var newestDateOnPage = '';
+      for (var k = 0; k < cards.length; k++) {
+        var dtCheck = (cards[k].getAttribute('data-date') || '').trim();
+        if (dtCheck && dtCheck > newestDateOnPage) newestDateOnPage = dtCheck;
+      }
+
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var h3 = card.querySelector('h3');
+        if (!h3) continue;
+        var title = (h3.textContent || '').trim();
+        if (!title) continue;
+
+        var id = card.getAttribute('id') || '';
+        var authors = extractAuthorsFromCard(card);
+        var dateAttr = (card.getAttribute('data-date') || '').trim();
+        var imgEl = card.querySelector('.book-cover-img');
+        var cover = imgEl ? (imgEl.getAttribute('src') || '') : '';
+        var descEl = card.querySelector('.book-desc');
+        var metaText = '';
+        var metaNodes = card.querySelectorAll('.meta-list span');
+        for (var mn = 0; mn < metaNodes.length; mn++) {
+          metaText += ' ' + (metaNodes[mn].textContent || '');
+        }
+
+        // If a brand-new book card is added at the top without data-date,
+        // automatically give it top priority so it immediately appears in the 4-book feed!
+        var sortKey = dateAttr;
+        if (!sortKey) {
+          var revIdx = String(999 - i);
+          while (revIdx.length < 3) revIdx = '0' + revIdx;
+          sortKey = (newestDateOnPage ? '9999-99-99-' : '5000-00-00-') + revIdx;
+        }
+
+        list.push({
+          id: id,
+          page: pageFile,
+          category: categoryLabel,
+          catShort: (catClass === 'independent') ? 'مستقل' : 'مشترک',
+          catClass: catClass,
+          title: title,
+          authors: authors,
+          subtitle: authors ? (authors + ' · ' + categoryLabel) : categoryLabel,
+          cover: cover,
+          fallbackCover: cover,
+          keywords: title + ' ' + authors + ' ' + (descEl ? descEl.textContent : '') + ' ' + metaText,
+          sortKey: sortKey,
+          orderIdx: i
+        });
+      }
+      return list;
+    }
+
+    function renderLatestBooksNews(books) {
+      var ul = document.getElementById('latestBooksList');
+      if (!ul || !books || books.length === 0) return;
+
+      var topFour = books.slice(0, 4);
+      var html = '';
+      for (var i = 0; i < topFour.length; i++) {
+        var b = topFour[i];
+        var href = b.id ? (b.page + '#' + b.id) : b.page;
+        var badgeCls = (b.catClass === 'independent') ? 'news-cat-independent' : 'news-cat-shared';
+        html +=
+          '<li class="news-item">' +
+            '<a class="news-link" href="' + href + '">' +
+              '<span class="news-line">' +
+                '<span class="news-cat ' + badgeCls + '">' + escapeHtml(b.catShort) + '</span>' +
+                '<span class="news-book-title">' + escapeHtml(b.title) + '</span>' +
+                (b.authors ? ('<span class="news-sep">—</span><span class="news-authors">' + escapeHtml(b.authors) + '</span>') : '') +
+              '</span>' +
+              '<span class="news-arrow" aria-hidden="true">←</span>' +
+            '</a>' +
+          '</li>';
+      }
+      ul.innerHTML = html;
+    }
+
+    function syncBooksFromArchivePages() {
+      if (typeof fetch !== 'function' || typeof DOMParser !== 'function') return;
+      var sources = [
+        { file: 'independent.html', label: 'کتاب مستقل', cls: 'independent' },
+        { file: 'shared.html', label: 'کتاب مشترک', cls: 'shared' }
+      ];
+
+      Promise.all(sources.map(function(src) {
+        return fetch(src.file, { cache: 'no-cache' })
+          .then(function(res) { return res.ok ? res.text() : ''; })
+          .then(function(txt) { return txt ? parseBooksFromHtml(txt, src.file, src.label, src.cls) : []; })
+          .catch(function() { return []; });
+      })).then(function(results) {
+        var merged = [].concat(results[0] || [], results[1] || []);
+        if (merged.length === 0) return;
+
+        // Sort newest first across both independent.html and shared.html
+        merged.sort(function(a, b) {
+          if (a.sortKey !== b.sortKey) return a.sortKey < b.sortKey ? 1 : -1;
+          return a.orderIdx - b.orderIdx;
+        });
+
+        // 1. Update Latest 4 Books linear news strip (if present on page)
+        renderLatestBooksNews(merged);
+
+        // 2. Automatically sync internal search index with all books from both pages
+        var seen = {};
+        var updatedSearch = [];
+        for (var i = 0; i < merged.length; i++) {
+          var item = merged[i];
+          var key = item.page + '#' + (item.id || item.title);
+          if (seen[key]) continue;
+          seen[key] = true;
+          updatedSearch.push(item);
+        }
+        if (updatedSearch.length > 0) {
+          SITE_BOOKS = updatedSearch;
+        }
+      });
+    }
+
     function initSmoothAnchors() {
       syncTopbarHeight();
       window.addEventListener('resize', syncTopbarHeight);
@@ -1347,6 +1728,7 @@
 
     initSmoothAnchors();
     initSiteSearch();
+    syncBooksFromArchivePages();
   </script>
 </body>
 </html>

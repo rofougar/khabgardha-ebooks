@@ -926,7 +926,7 @@
       <div class="books-stack">
 
         <!-- Khabgardha Vol 2 -->
-        <article id="book-vol2" class="book-card featured">
+        <article id="book-vol2" class="book-card featured" data-date="2026-12-28" data-authors="طاووس سهرابی‌نژاد (یلدا)، آزیتا عبدالله‌پور، فاطمه محمدحسن (بدری)، پروین رضایی، مهدی رفوگر">
           <div class="book-cover-art cover-vol2">
             <img
               class="book-cover-img"
@@ -985,7 +985,7 @@
         </article>
 
         <!-- Khabgardha Vol 1 -->
-        <article id="book-vol1" class="book-card">
+        <article id="book-vol1" class="book-card" data-date="2026-12-20" data-authors="مژگان مهر، محمد جلیلوند، مهدی رفوگر">
           <div class="book-cover-art cover-vol1">
             <img
               class="book-cover-img"
@@ -1232,6 +1232,159 @@
       }
     }
 
+    function extractAuthorsFromCard(card) {
+      var explicit = card.getAttribute('data-authors');
+      if (explicit && explicit.trim()) return explicit.trim();
+
+      var pills = card.querySelectorAll('.poet-pill');
+      var names = [];
+      for (var i = 0; i < pills.length; i++) {
+        var raw = (pills[i].textContent || '').trim();
+        if (!raw) continue;
+        if (/وبلاگ|سایت|کانال|آرشیو|تلگرام/.test(raw)) continue;
+        var clean = raw
+          .replace(/\s*\([^)]*\)/g, '')
+          .replace(/\s*\/\s*/g, ' (')
+          .trim();
+        if (clean.indexOf('(') !== -1 && clean.indexOf(')') === -1) clean += ')';
+        if (clean && names.indexOf(clean) === -1) names.push(clean);
+      }
+      if (names.length > 0) return names.join('، ');
+
+      var metas = card.querySelectorAll('.meta-list span');
+      for (var m = 0; m < metas.length; m++) {
+        var mt = (metas[m].textContent || '').trim();
+        if (/^(شاعر|سراینده|نویسنده|مؤلف)/.test(mt)) {
+          return mt.replace(/^[^:：]+[:：]\s*/, '').trim();
+        }
+      }
+      return '';
+    }
+
+    function parseBooksFromHtml(htmlText, pageFile, categoryLabel, catClass) {
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(htmlText, 'text/html');
+      var cards = doc.querySelectorAll('article.book-card');
+      var list = [];
+      var newestDateOnPage = '';
+      for (var k = 0; k < cards.length; k++) {
+        var dtCheck = (cards[k].getAttribute('data-date') || '').trim();
+        if (dtCheck && dtCheck > newestDateOnPage) newestDateOnPage = dtCheck;
+      }
+
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var h3 = card.querySelector('h3');
+        if (!h3) continue;
+        var title = (h3.textContent || '').trim();
+        if (!title) continue;
+
+        var id = card.getAttribute('id') || '';
+        var authors = extractAuthorsFromCard(card);
+        var dateAttr = (card.getAttribute('data-date') || '').trim();
+        var imgEl = card.querySelector('.book-cover-img');
+        var cover = imgEl ? (imgEl.getAttribute('src') || '') : '';
+        var descEl = card.querySelector('.book-desc');
+        var metaText = '';
+        var metaNodes = card.querySelectorAll('.meta-list span');
+        for (var mn = 0; mn < metaNodes.length; mn++) {
+          metaText += ' ' + (metaNodes[mn].textContent || '');
+        }
+
+        // If a brand-new book card is added at the top without data-date,
+        // automatically give it top priority so it immediately appears in the 4-book feed!
+        var sortKey = dateAttr;
+        if (!sortKey) {
+          var revIdx = String(999 - i);
+          while (revIdx.length < 3) revIdx = '0' + revIdx;
+          sortKey = (newestDateOnPage ? '9999-99-99-' : '5000-00-00-') + revIdx;
+        }
+
+        list.push({
+          id: id,
+          page: pageFile,
+          category: categoryLabel,
+          catShort: (catClass === 'independent') ? 'مستقل' : 'مشترک',
+          catClass: catClass,
+          title: title,
+          authors: authors,
+          subtitle: authors ? (authors + ' · ' + categoryLabel) : categoryLabel,
+          cover: cover,
+          fallbackCover: cover,
+          keywords: title + ' ' + authors + ' ' + (descEl ? descEl.textContent : '') + ' ' + metaText,
+          sortKey: sortKey,
+          orderIdx: i
+        });
+      }
+      return list;
+    }
+
+    function renderLatestBooksNews(books) {
+      var ul = document.getElementById('latestBooksList');
+      if (!ul || !books || books.length === 0) return;
+
+      var topFour = books.slice(0, 4);
+      var html = '';
+      for (var i = 0; i < topFour.length; i++) {
+        var b = topFour[i];
+        var href = b.id ? (b.page + '#' + b.id) : b.page;
+        var badgeCls = (b.catClass === 'independent') ? 'news-cat-independent' : 'news-cat-shared';
+        html +=
+          '<li class="news-item">' +
+            '<a class="news-link" href="' + href + '">' +
+              '<span class="news-line">' +
+                '<span class="news-cat ' + badgeCls + '">' + escapeHtml(b.catShort) + '</span>' +
+                '<span class="news-book-title">' + escapeHtml(b.title) + '</span>' +
+                (b.authors ? ('<span class="news-sep">—</span><span class="news-authors">' + escapeHtml(b.authors) + '</span>') : '') +
+              '</span>' +
+              '<span class="news-arrow" aria-hidden="true">←</span>' +
+            '</a>' +
+          '</li>';
+      }
+      ul.innerHTML = html;
+    }
+
+    function syncBooksFromArchivePages() {
+      if (typeof fetch !== 'function' || typeof DOMParser !== 'function') return;
+      var sources = [
+        { file: 'independent.html', label: 'کتاب مستقل', cls: 'independent' },
+        { file: 'shared.html', label: 'کتاب مشترک', cls: 'shared' }
+      ];
+
+      Promise.all(sources.map(function(src) {
+        return fetch(src.file, { cache: 'no-cache' })
+          .then(function(res) { return res.ok ? res.text() : ''; })
+          .then(function(txt) { return txt ? parseBooksFromHtml(txt, src.file, src.label, src.cls) : []; })
+          .catch(function() { return []; });
+      })).then(function(results) {
+        var merged = [].concat(results[0] || [], results[1] || []);
+        if (merged.length === 0) return;
+
+        // Sort newest first across both independent.html and shared.html
+        merged.sort(function(a, b) {
+          if (a.sortKey !== b.sortKey) return a.sortKey < b.sortKey ? 1 : -1;
+          return a.orderIdx - b.orderIdx;
+        });
+
+        // 1. Update Latest 4 Books linear news strip (if present on page)
+        renderLatestBooksNews(merged);
+
+        // 2. Automatically sync internal search index with all books from both pages
+        var seen = {};
+        var updatedSearch = [];
+        for (var i = 0; i < merged.length; i++) {
+          var item = merged[i];
+          var key = item.page + '#' + (item.id || item.title);
+          if (seen[key]) continue;
+          seen[key] = true;
+          updatedSearch.push(item);
+        }
+        if (updatedSearch.length > 0) {
+          SITE_BOOKS = updatedSearch;
+        }
+      });
+    }
+
     function initSmoothAnchors() {
       syncTopbarHeight();
       window.addEventListener('resize', syncTopbarHeight);
@@ -1324,6 +1477,7 @@
 
     initSmoothAnchors();
     initSiteSearch();
+    syncBooksFromArchivePages();
   </script>
 </body>
 </html>
